@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>国投高新 2027届校招（运营管理岗·数字化转型方向）在线模拟笔试系统</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 顶部导航栏（仿国考云在线考试系统风格） -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="brand-logo" id="btnHome" title="返回考试大厅">
+        <span class="brand-mark">国投</span>
+        <div class="brand-text">
+          <div class="brand-title">国投高新 · 在线模拟笔试系统</div>
+          <div class="brand-sub">2027届校招 · 运营管理岗（数字化转型方向）</div>
+        </div>
+      </div>
+      <span class="runtime-pill" id="runtimePill">检测评测引擎...</span>
+    </div>
+
+    <div class="topbar-center" id="examStatusArea" style="display:none;">
+      <div class="mode-badge" id="modeBadge">专项练习</div>
+      <div class="timer-box" id="timerBox">
+        <span class="timer-label">剩余时间</span>
+        <span class="timer-value" id="timerValue">120:00</span>
+        <button class="icon-btn-sm" id="btnToggleTimer" title="暂停/继续计时">⏸</button>
+      </div>
+      <div class="anti-cheat-pill" id="antiCheatPill" style="display:none;" title="全真模考模式模拟国考云防切屏监测">
+        切屏记录: <strong id="tabSwitchCount">0</strong> 次
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <button class="btn-ghost" id="btnOpenGuide">📚 考前宝典</button>
+      <button class="btn-ghost" id="btnOpenCalc">🧮 计算器</button>
+      <button class="btn-ghost" id="btnOpenScratch">📝 草稿纸</button>
+      <button class="btn-primary" id="btnSubmitExam" style="display:none;">交卷评分</button>
+    </div>
+  </header>
+
+  <!-- 视图一：考试大厅（Landing Dashboard） -->
+  <main class="container" id="viewHome">
+    <section class="hero-card">
+      <div class="hero-main">
+        <div class="hero-tags">
+          <span class="tag tag-navy">中国国投高新产业投资有限公司</span>
+          <span class="tag tag-blue">仿国考云 120 分钟在线机考</span>
+          <span class="tag tag-amber">目标考期：12月11日 14:00–16:00</span>
+        </div>
+        <h1>国投高新 2027届校招 · 运营管理岗（数字化转型方向）全真模考平台</h1>
+        <p class="hero-desc">
+          深度对标国投集团“国考云”在线考试系统与央企数字化/科技岗笔试考情，重点强化<strong>计算机数据结构与算法客观题、ACM 模式多语言在线编程评测（Python / C++ / Java / JS）、SQLite 实时 SQL 判题</strong>，同步覆盖数字化转型专业知识、国投高新企业文化与央企高频行测。
+        </p>
+        <div class="hero-actions">
+          <button class="btn-primary btn-lg" id="btnStartMock">🚀 开始 120 分钟全真模考</button>
+          <button class="btn-accent btn-lg" id="btnStartAlgo">💻 计算机与算法专项突击</button>
+          <button class="btn-outline btn-lg" id="btnStartPractice">📖 自由刷题（即时看解析）</button>
+          <button class="btn-outline btn-lg" id="btnOpenWrongBook">📌 错题本 (<span id="homeWrongCount">0</span>)</button>
+        </div>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-box">
+          <div class="stat-num">61 题</div>
+          <div class="stat-label">完整模拟试卷总题量</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">27 题</div>
+          <div class="stat-label">计算机算法 + 编程 + SQL</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">120 分钟</div>
+          <div class="stat-label">仿真考场倒计时与防切屏</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="homeProgressPct">0%</div>
+          <div class="stat-label">当前已作答进度</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <div class="section-head">
+        <h2>六大核心备考模块（点击卡片直接专项练习）</h2>
+        <div class="section-actions">
+          <button class="btn-link" id="btnResetAll">清空本地作答记录</button>
+        </div>
+      </div>
+      <div class="module-grid" id="homeModuleGrid"></div>
+    </section>
+
+    <section class="notice-banner">
+      <div class="notice-title">⚠️ 12月11日 国考云真实考场关键提醒</div>
+      <div class="notice-items">
+        <span>1. 需下载<strong>国考云电脑客户端</strong>并提前完成人脸核验与设备测试（macOS 须授权“屏幕录制”权限）。</span>
+        <span>2. 开启<strong>电脑正面摄像头 + 桌面录屏 + 手机侧后方 45° 监控</strong>三机位，严禁外接双屏与切屏跳出。</span>
+        <span>3. 国考云编程题普遍采用 <strong>ACM 模式</strong>（需自行编写完整标准输入输出），建议在本站“编程与 SQL”模块把 5 道高频题全部跑通 AC。</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- 视图二：考试 / 刷题主工作区 -->
+  <main class="exam-shell" id="viewExam" style="display:none;">
+    <!-- 模块切换栏 -->
+    <nav class="module-tabs" id="moduleTabs"></nav>
+
+    <div class="exam-body" id="examBody">
+      <!-- 主答题面板 -->
+      <section class="question-stage" id="questionStage"></section>
+
+      <!-- 右侧仿国考云答题卡 -->
+      <aside class="answer-sheet" id="answerSheet">
+        <div class="sheet-header">
+          <h3>答题卡导航</h3>
+          <span class="sheet-progress" id="sheetProgress">0 / 61</span>
+        </div>
+        <div class="sheet-legend">
+          <span><i class="dot dot-done"></i>已答/AC</span>
+          <span><i class="dot dot-flag"></i>存疑标记</span>
+          <span><i class="dot dot-cur"></i>当前</span>
+          <span><i class="dot dot-idle"></i>未答</span>
+        </div>
+        <div class="sheet-filters">
+          <button class="chip active" data-filter="all">全部</button>
+          <button class="chip" data-filter="unanswered">未答</button>
+          <button class="chip" data-filter="flagged">标记</button>
+          <button class="chip" data-filter="wrong">错题</button>
+        </div>
+        <div class="sheet-groups" id="sheetGroups"></div>
+        <div class="sheet-footer">
+          <button class="btn-primary btn-block" id="btnSheetSubmit">交卷并查看诊断报告</button>
+          <button class="btn-outline btn-block" id="btnBackHome">返回考试大厅</button>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- 视图三：考后多维能力诊断报告 -->
+  <main class="container" id="viewReport" style="display:none;">
+    <section class="report-card" id="reportContainer"></section>
+  </main>
+
+  <!-- 弹窗：考前速查宝典 -->
+  <div class="modal-overlay" id="modalGuide" style="display:none;">
+    <div class="modal-box modal-xl">
+      <div class="modal-head">
+        <h3>📚 国投高新数字化转型岗 · 考前速查宝典</h3>
+        <button class="modal-close" data-close="modalGuide">✕</button>
+      </div>
+      <div class="guide-tabs" id="guideTabs"></div>
+      <div class="modal-body" id="guideContent"></div>
+    </div>
+  </div>
+
+  <!-- 浮窗：内置科学计算器（模拟国考云资料分析工具） -->
+  <div class="floating-panel" id="panelCalc" style="display:none;">
+    <div class="floating-head">
+      <span>🧮 资料分析计算器</span>
+      <button class="modal-close" data-close="panelCalc">✕</button>
+    </div>
+    <div class="calc-body">
+      <input type="text" class="calc-display" id="calcDisplay" value="0" readonly />
+      <div class="calc-hint" id="calcExpr">&nbsp;</div>
+      <div class="calc-grid" id="calcGrid">
+        <button data-k="C" class="calc-fn">C</button>
+        <button data-k="BACK" class="calc-fn">⌫</button>
+        <button data-k="%" class="calc-fn">%</button>
+        <button data-k="/" class="calc-op">÷</button>
+        <button data-k="7">7</button>
+        <button data-k="8">8</button>
+        <button data-k="9">9</button>
+        <button data-k="*" class="calc-op">×</button>
+        <button data-k="4">4</button>
+        <button data-k="5">5</button>
+        <button data-k="6">6</button>
+        <button data-k="-" class="calc-op">−</button>
+        <button data-k="1">1</button>
+        <button data-k="2">2</button>
+        <button data-k="3">3</button>
+        <button data-k="+" class="calc-op">+</button>
+        <button data-k="(" class="calc-fn">(</button>
+        <button data-k="0">0</button>
+        <button data-k="." >.</button>
+        <button data-k="=" class="calc-eq">=</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 浮窗：在线草稿纸 -->
+  <div class="floating-panel floating-scratch" id="panelScratch" style="display:none;">
+    <div class="floating-head">
+      <span>📝 在线草稿纸（自动保存）</span>
+      <div>
+        <button class="btn-link-sm" id="btnClearScratch">清空</button>
+        <button class="modal-close" data-close="panelScratch">✕</button>
+      </div>
+    </div>
+    <textarea id="scratchTextarea" placeholder="可在此演算二叉树遍历、递推数列、动态规划状态转移方程、资料分析估算步骤..."></textarea>
+  </div>
+
+  <!-- 切屏提醒 Toast -->
+  <div class="toast" id="toast" style="display:none;"></div>
+
+  <script src="data/questions.js"></script>
+  <script src="data/coding.js"></script>
+  <script src="data/cheatsheet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
