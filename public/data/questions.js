@@ -1,14 +1,14 @@
-// 国投高新 2027届校园招聘（运营管理岗·数字化转型方向）模拟笔试题库 V2.0
-// 模块覆盖：计算机算法与Java/架构基础(30) + ACM编程与SQL(8) + 数字化转型与IT项目管理(18) + 国投企业文化与时政(12) + 央企高频行测(12) + 技术简答/高可用架构/项目管理/申论(8) = 88 题
+// 国投高新 2027届校园招聘（运营管理岗·数字化转型方向）模拟笔试题库 V2.1
+// 模块覆盖：计算机算法与Java/设计模式/架构(36) + ACM编程与SQL(8) + 数字化转型与IT项目管理(18) + 国投企业文化与时政(12) + 央企高频行测(12) + 技术简答/高可用架构/项目管理/申论(9) = 95 题
 
 window.EXAM_MODULES = [
   {
     id: "cs",
-    name: "计算机算法与 Java/架构基础",
-    shortName: "计算机与Java",
+    name: "计算机算法、Java 与设计模式",
+    shortName: "算法/Java/模式",
     badge: "核心专项",
-    description: "涵盖数据结构与算法、OS、计网、数据库索引，以及 Spring AOP/IoC、HashMap、线程池、JVM、Redis 与高可用容灾核心考点",
-    recommendedMinutes: 30
+    description: "涵盖数据结构与算法、OS、计网、数据库索引，以及 Spring AOP/IoC、HashMap、线程池、JVM、Redis、高可用与 23 种设计模式/SOLID 原则",
+    recommendedMinutes: 35
   },
   {
     id: "coding",
@@ -564,6 +564,109 @@ window.OBJECTIVE_QUESTIONS = [
     ],
     answer: ["A", "B", "C"],
     explanation: "A、B、C 是 MySQL 索引失效最经典的三大场景（应改为范围查询 create_time >= '2026-01-01'、后缀匹配 '高新%'、加引号 '13800138000'）；D 项“覆盖索引”是极佳的索引性能优化手段，能显著减少回表 I/O。"
+  },
+  {
+    id: "cs-31",
+    module: "cs",
+    type: "single",
+    difficulty: "中等",
+    score: 2,
+    tags: ["设计模式", "单例模式", "volatile"],
+    stem: "在 Java 多线程环境下使用“双重检查锁（DCL，Double-Checked Locking）”实现懒汉式单例模式时，静态实例变量 private static volatile Singleton instance; 必须加上 volatile 关键字的核心原因是（  ）：",
+    code: "public class Singleton {\n    private static volatile Singleton instance;\n    private Singleton() {}\n    public static Singleton getInstance() {\n        if (instance == null) {\n            synchronized (Singleton.class) {\n                if (instance == null) {\n                    instance = new Singleton();\n                }\n            }\n        }\n        return instance;\n    }\n}",
+    options: [
+      { key: "A", text: "volatile 可以替代 synchronized 实现互斥锁，让多个线程串行执行 getInstance()" },
+      { key: "B", text: "禁止 instance = new Singleton() 发生指令重排序，防止其他线程读到“已分配内存引用但尚未完成构造初始化”的半成品对象" },
+      { key: "C", text: "防止垃圾回收器（GC）在程序运行期间错误回收该单例对象" },
+      { key: "D", text: "让 Singleton 对象在调用反射或反序列化时自动保持绝对单例" }
+    ],
+    answer: ["B"],
+    explanation: "instance = new Singleton() 在 JVM 底层分为 3 步：① 分配内存空间；② 调用构造函数初始化对象；③ 将 instance 引用指向该内存地址。若无 volatile，编译器/CPU 可能将 ② 和 ③ 重排序，导致线程 B 在外层判空时拿到非 null 但字段尚未初始化的半成品对象！"
+  },
+  {
+    id: "cs-32",
+    module: "cs",
+    type: "single",
+    difficulty: "简单",
+    score: 2,
+    tags: ["设计模式", "GoF分类"],
+    stem: "按照 GoF（四人帮）23 种经典设计模式的三大分类（创建型、结构型、行为型），下列哪一组设计模式全部属于“行为型模式”？（  ）",
+    options: [
+      { key: "A", text: "单例模式、工厂方法模式、建造者模式" },
+      { key: "B", text: "代理模式、装饰器模式、适配器模式" },
+      { key: "C", text: "策略模式、观察者模式、模板方法模式、责任链模式" },
+      { key: "D", text: "抽象工厂模式、外观模式、状态模式" }
+    ],
+    answer: ["C"],
+    explanation: "GoF 三大类速记：创建型（对象怎么造：单例/工厂/抽象工厂/建造者/原型，A全为创建型）；结构型（类与对象怎么组合：代理/装饰器/适配器/外观/桥接/组合/享元，B全为结构型）；行为型（对象间如何协作与职责分配：策略/模板方法/观察者/责任链/命令/状态/迭代器，C全为行为型）。"
+  },
+  {
+    id: "cs-33",
+    module: "cs",
+    type: "single",
+    difficulty: "中等",
+    score: 2,
+    tags: ["设计模式", "代理/装饰器/适配器"],
+    stem: "关于结构型设计模式中的代理模式（Proxy）、装饰器模式（Decorator）和适配器模式（Adapter），下列区别描述最准确的是（  ）：",
+    options: [
+      { key: "A", text: "适配器模式用于在不改变原接口的情况下动态叠加功能；装饰器模式专门用于转换两个不兼容的接口" },
+      { key: "B", text: "Java I/O 流中的 new BufferedInputStream(new FileInputStream(file)) 属于装饰器模式，用于在不改变接口前提下层层动态增强功能；而适配器模式用于把不兼容的旧接口转换为目标新接口" },
+      { key: "C", text: "代理模式必须由调用方手动层层嵌套多个被代理对象，与装饰器模式完全没有区别" },
+      { key: "D", text: "三种模式都属于创建型设计模式" }
+    ],
+    answer: ["B"],
+    explanation: "三者意图精准区分：① 适配器（Adapter）：改变接口形态，让原本不兼容的接口能协同工作（如转换插头、Spring MVC HandlerAdapter）；② 装饰器（Decorator）：保持接口不变，侧重由调用方按需层层叠加扩展职责（如 Java IO 流）；③ 代理（Proxy）：保持接口不变，侧重控制对目标对象的访问或统一附加横切逻辑（如 Spring AOP、远程 RPC 代理）。"
+  },
+  {
+    id: "cs-34",
+    module: "cs",
+    type: "single",
+    difficulty: "简单",
+    score: 2,
+    tags: ["设计模式", "策略模式", "开闭原则"],
+    stem: "某集团统一支付与审批中台原先用长达 20 层的 if-else 判断不同子公司/不同渠道的结算算法，每次新增渠道都要修改核心主方法极易引入回归 Bug。将其重构为“定义统一算法接口 + 各渠道独立实现类 + 工厂/Map 按编码路由”的方案，主要运用了哪种设计模式并体现了哪项原则？（  ）",
+    options: [
+      { key: "A", text: "策略模式（Strategy）+ 工厂/注册表；体现了开闭原则（OCP，对扩展开放、对修改关闭）" },
+      { key: "B", text: "原型模式（Prototype）；体现了通过深拷贝消除对象创建开销" },
+      { key: "C", text: "享元模式（Flyweight）；体现了共享不可变细粒度对象以节省内存" },
+      { key: "D", text: "备忘录模式（Memento）；体现了对象历史状态快照回滚" }
+    ],
+    answer: ["A"],
+    explanation: "策略模式把每一种可变算法封装成独立策略类并实现共同接口，配合 Spring 自动注入 Map<String, PayStrategy> 路由分发，可彻底消除冗长的 if-else；未来新增渠道只需新增一个策略类，无需修改既有核心调度代码，完美践行开闭原则（OCP）。"
+  },
+  {
+    id: "cs-35",
+    module: "cs",
+    type: "single",
+    difficulty: "简单",
+    score: 2,
+    tags: ["设计模式", "SOLID原则"],
+    stem: "在面向对象软件设计的 SOLID 原则中，关于“依赖倒置原则（DIP，Dependency Inversion Principle）”的核心含义描述正确的是（  ）：",
+    options: [
+      { key: "A", text: "一个类应该只有一个引起它变化的原因" },
+      { key: "B", text: "高层业务模块不应该直接依赖底层具体实现类，两者都应该依赖抽象（接口或抽象类），面向接口编程" },
+      { key: "C", text: "子类必须能透明替换父类出现在程序任何地方而不破坏原有行为" },
+      { key: "D", text: "客户端被迫依赖一个大而全的臃肿接口，应该把所有方法塞进一个总接口" }
+    ],
+    answer: ["B"],
+    explanation: "SOLID 五大原则一一对应：S-单一职责（A描述的是SRP）；O-开闭原则；L-里氏替换（C描述的是LSP）；I-接口隔离（拆分臃肿大接口，D说反了）；D-依赖倒置（高层与底层均依赖抽象接口，这正是 Spring DI 依赖注入的核心思想）。"
+  },
+  {
+    id: "cs-36",
+    module: "cs",
+    type: "multiple",
+    difficulty: "中等",
+    score: 3,
+    tags: ["设计模式", "Spring源码"],
+    stem: "【多选题】Spring / Spring MVC 框架源码广泛应用了经典设计模式。下列组件与设计模式的对应关系正确的有（  ）：",
+    options: [
+      { key: "A", text: "BeanFactory / ApplicationContext 创建与管理 Bean —— 工厂模式 & 单例模式" },
+      { key: "B", text: "Spring AOP 拦截器增强与执行链 —— 代理模式 & 责任链模式" },
+      { key: "C", text: "JdbcTemplate / RedisTemplate 固化连接获取与资源释放骨架、暴露回调 —— 模板方法模式" },
+      { key: "D", text: "ApplicationEvent 与 ApplicationListener 事件发布订阅机制 —— 观察者模式" }
+    ],
+    answer: ["A", "B", "C", "D"],
+    explanation: "以上四项全是 Spring 源码最经典的设计模式落地案例！此外 Spring MVC 的 DispatcherServlet 根据不同 Controller 类型调用对应 HandlerAdapter 运用了适配器模式（Adapter），也是高频考点。"
   },
 
   // ==================== 模块三：数字化转型与 IT 项目管理专业题 (18题) ====================
@@ -1372,6 +1475,22 @@ window.ESSAY_QUESTIONS = [
       "3. 分布式事务方案对比（4分）：清晰对比 2PC/XA（强一致但长锁阻塞吞吐低）、Seata AT（无侵入二阶段自动生成反向 SQL 回滚）、TCC（Try-Confirm-Cancel 高性能无长锁但业务侵入重，须防空回滚/幂等/悬挂）、MQ 事务消息/本地消息表（异步最终一致性、高吞吐、适合订单-积分/通知等跨系统场景）。"
     ],
     sampleAnswer: "一、微服务五大核心治理组件及其作用\n1. 服务注册与发现中心（如 Nacos）：维护各微服务实例 IP/端口实时列表与心跳健康检查，解耦服务间硬编码地址，支撑弹性扩缩容与故障自动摘除。\n2. API 统一网关（如 Spring Cloud Gateway）：系统唯一流量入口，统一承担动态路由转发、统一鉴权（JWT/OAuth2）、灰度切流、全局限流、跨域处理与日志审计。\n3. 分布式配置中心（如 Nacos Config / Apollo）：集中管理多环境（开发/测试/生产）配置文件，支持配置动态热推送生效、版本回滚与权限审批，避免改配置频繁重启服务。\n4. 熔断、降级与限流组件（如 Sentinel）：实时监控接口 QPS 与异常比例，在下游服务超时或故障时快速熔断并返回兜底响应，防止线程耗尽引发级联雪崩。\n5. 分布式全链路追踪与监控（如 SkyWalking + Prometheus）：通过全局唯一 TraceId 串联跨服务的 RPC/MQ/DB 调用链，精准定位慢接口与异常节点。\n\n二、CAP/BASE 理论与分布式事务选型对比\n根据 CAP 定理，分布式系统无法同时满足强一致性（C）、高可用性（A）与分区容错性（P）。因网络抖动不可避免（P 必选），核心业务需按场景在 CP（强一致）与 AP/BASE（基本可用、软状态、最终一致性）间权衡：\n\n1. 2PC / XA 强一致事务：\n   - 原理：引入协调者分“准备（锁定资源）”与“提交/回滚”两阶段。\n   - 特点：强一致、对业务零侵入，但同步阻塞时间长、协调者易成瓶颈；仅适合低并发且极强一致性的传统金融/账务内网操作。\n2. Seata AT 模式：\n   - 原理：一阶段直接本地提交并自动记录前置/后置镜像（undo_log），异常时二阶段自动生成反向 SQL 补偿回滚。\n   - 特点：侵入极低、开发快、性能优于 XA，适合大多数央企中台常规增删改跨库场景。\n3. TCC 模式（Try-Confirm-Cancel）：\n   - 原理：业务层拆分“资源预留（冻结）—确认扣减—异常释放”三接口。\n   - 特点：无数据库长锁、性能极高，适合资金交易、库存扣减等高并发核心链路；但开发改造成本高，且必须处理幂等、空回滚与防悬挂问题。\n4. 本地消息表 / RocketMQ 事务消息（异步最终一致性）：\n   - 原理：本地业务表与消息记录在同一本地事务提交，通过 MQ 可靠投递驱动下游消费（配合下游幂等消费与死信重试）。\n   - 特点：吞吐最高、系统解耦最好，最适合下单后发通知、加积分、同步财务凭证/数据中台等允许短暂延迟的跨系统协同场景。"
+  },
+  {
+    id: "essay-09",
+    module: "essay",
+    subType: "技术简答题 · 设计模式专项",
+    title: "技术简答题：阐述 SOLID 设计原则，并结合 Spring/企业业务说明常用设计模式的落地场景",
+    score: 10,
+    recommendedWords: 450,
+    scenario: "【题目要求】\n1. 简述面向对象设计的五大核心原则（SOLID），并重点解释“开闭原则（OCP）”与“依赖倒置原则（DIP）”；\n2. 结合 Spring 框架或企业级业务开发场景，分别说明【单例模式（含 DCL 线程安全要点）、代理模式、策略模式、模板方法模式、观察者模式】的核心思想与典型应用场景。",
+    rubric: [
+      "1. SOLID 五大原则（3分）：准确列出单一职责（SRP）、开闭原则（OCP，对扩展开放对修改关闭）、里氏替换（LSP）、接口隔离（ISP）、依赖倒置（DIP，高层与底层均依赖抽象接口）。",
+      "2. 单例模式与线程安全（2分）：讲清全局唯一实例价值，点出双重检查锁（DCL）中 volatile 禁止指令重排序（或静态内部类/枚举实现）的核心原理。",
+      "3. 代理模式与策略模式（2.5分）：代理模式结合 Spring AOP（动态代理横切解耦）；策略模式结合“策略接口 + 工厂/Map 路由”消除支付/审批等大段 if-else 分支。",
+      "4. 模板方法与观察者模式（2.5分）：模板方法模式结合 JdbcTemplate/通用审批骨架（父类定流程骨架、子类重写差异步骤）；观察者模式结合 Spring Event/消息通知（事件发布与多订阅者解耦）。"
+    ],
+    sampleAnswer: "一、面向对象五大核心设计原则（SOLID）\n1. S - 单一职责原则（SRP）：一个类或模块只负责一项职责、只有一个引起它变化的原因，避免“上帝类”；\n2. O - 开闭原则（OCP，最核心总纲）：软件实体应对扩展开放、对修改关闭——新增业务需求时尽量通过新增类扩展，而不是反复改动稳定旧代码；\n3. L - 里氏替换原则（LSP）：子类对象必须能安全替换父类对象而不破坏原有契约与逻辑；\n4. I - 接口隔离原则（ISP）：将臃肿的大接口拆分为多个细粒度专用接口，避免客户端被迫实现无用方法；\n5. D - 依赖倒置原则（DIP）：高层业务模块与底层实现模块都应依赖抽象（接口/抽象类），而非具体实现类（这也是 Spring IoC/DI 的理论基石）。\n\n二、五大高频设计模式的企业级落地场景\n1. 单例模式（创建型）：保证类在 JVM 中仅存在唯一全局实例，节省频繁创建开销（如配置中心客户端、数据库连接池、Spring 默认 Singleton Bean）。多线程懒汉式推荐使用“双重检查锁（DCL）+ volatile”或“静态内部类/枚举”实现；其中 volatile 必不可少，用于禁止 new 对象时的指令重排序，防止其他线程读到未完成初始化的半成品引用。\n2. 代理模式（结构型）：为目标对象提供代理以控制访问或无侵入附加通用能力。最典型落地是 Spring AOP（通过 JDK 动态代理或 CGLIB 在运行期生成代理对象，统一织入声明式事务、日志审计与权限校验）以及 RPC 远程服务调用代理。\n3. 策略模式（行为型）：将一组可互换的业务算法分别封装为独立实现类并统一抽象接口。在企业级多渠道支付、多子公司差异化审批/计费规则场景中，常配合“工厂/Spring 注入 Map<String, Strategy>”替代几十层 if-else，新增渠道只需加一个新策略类，完美落地开闭原则。\n4. 模板方法模式（行为型）：在抽象父类中定义算法的固定执行骨架，将易变的局部步骤延迟到子类实现。如 Spring 的 JdbcTemplate/RestTemplate 统一封装连接获取、异常处理与资源关闭骨架，业务只需传入回调 SQL 映射逻辑；或集团审批流固化“校验→提交→通知”框架，各子公司按需重写校验环节。\n5. 观察者模式（行为型）：定义对象间一对多依赖，当主体状态变更时自动通知所有订阅者，实现发布与消费解耦。例如 Spring 的 ApplicationEvent/ApplicationListener 事件机制，用户下单或工单审批通过后发布事件，短信通知、审计入库、BI 指标刷新等监听器各自异步响应，互不耦合。"
   },
   {
     id: "essay-08",

@@ -200,6 +200,15 @@ public class Main {
             <li><strong>上线保障</strong>：精确到分钟割接 Checklist、<strong>蓝绿部署/灰度发布</strong>、设定<strong>回退触发红线与一键回滚</strong>、7×24 护航监控告警。</li>
           </ul>
         </div>
+        <div class="cs-card" style="grid-column: 1 / -1;">
+          <h4>设计模式（GoF 23 种）+ SOLID 原则 + Spring 源码映射速查</h4>
+          <ul>
+            <li><strong>三大分类</strong>：<strong>创建型</strong>（单例、工厂方法、抽象工厂、建造者、原型）；<strong>结构型</strong>（代理、装饰器、适配器、外观、桥接、组合、享元）；<strong>行为型</strong>（策略、模板方法、观察者、责任链、状态、命令、迭代器）。</li>
+            <li><strong>SOLID 原则</strong>：<strong>S</strong>单一职责 · <strong>O</strong>开闭原则（对扩展开放，对修改关闭）· <strong>L</strong>里氏替换 · <strong>I</strong>接口隔离 · <strong>D</strong>依赖倒置（面向接口编程）。</li>
+            <li><strong>高频辨析</strong>：DCL 单例加 <code>volatile</code> 防指令重排序；<strong>装饰器</strong>（Java IO）不改接口动态叠加功能 vs <strong>适配器</strong>转换不兼容接口 vs <strong>代理</strong>（Spring AOP）控制访问与横切增强；<strong>策略+工厂</strong>消除大段 <code>if-else</code>。</li>
+            <li><strong>Spring 源码映射</strong>：BeanFactory=工厂+单例 · AOP=代理+责任链 · JdbcTemplate=模板方法 · ApplicationEvent=观察者 · HandlerAdapter=适配器。</li>
+          </ul>
+        </div>
       </div>
     `
   }
