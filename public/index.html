@@ -46,16 +46,17 @@
       <div class="hero-main">
         <div class="hero-tags">
           <span class="tag tag-navy">中国国投高新产业投资有限公司</span>
-          <span class="tag tag-blue">仿国考云 120 分钟在线机考</span>
-          <span class="tag tag-amber">目标考期：12月11日 14:00–16:00</span>
+          <span class="tag tag-blue">仿国考云 120 分钟在线机考 · V2.0 扩充题库</span>
+          <span class="tag tag-amber">覆盖 AOP/高可用架构/IT项目管理真题风向</span>
         </div>
         <h1>国投高新 2027届校招 · 运营管理岗（数字化转型方向）全真模考平台</h1>
         <p class="hero-desc">
-          深度对标国投集团“国考云”在线考试系统与央企数字化/科技岗笔试考情，重点强化<strong>计算机数据结构与算法客观题、ACM 模式多语言在线编程评测（Python / C++ / Java / JS）、SQLite 实时 SQL 判题</strong>，同步覆盖数字化转型专业知识、国投高新企业文化与央企高频行测。
+          深度对标国投集团“国考云”在线考试系统与央企数字化/科技岗真实考情，重点覆盖<strong>计算机算法与 Java/Spring 架构原理、ACM 多语言在线编程与 SQLite 实时评测、高可用系统建设方案与 IT 项目实施管理综合大题</strong>，同步涵盖数字化转型、国投企文与行测。
         </p>
         <div class="hero-actions">
           <button class="btn-primary btn-lg" id="btnStartMock">🚀 开始 120 分钟全真模考</button>
-          <button class="btn-accent btn-lg" id="btnStartAlgo">💻 计算机与算法专项突击</button>
+          <button class="btn-accent btn-lg" id="btnStartEssay">🏛️ 技术简答与高可用/项目大题</button>
+          <button class="btn-outline btn-lg" id="btnStartAlgo">💻 ACM 编程与 SQL 实战</button>
           <button class="btn-outline btn-lg" id="btnStartPractice">📖 自由刷题（即时看解析）</button>
           <button class="btn-outline btn-lg" id="btnOpenWrongBook">📌 错题本 (<span id="homeWrongCount">0</span>)</button>
         </div>
@@ -63,16 +64,16 @@
 
       <div class="hero-stats">
         <div class="stat-box">
-          <div class="stat-num">61 题</div>
-          <div class="stat-label">完整模拟试卷总题量</div>
+          <div class="stat-num" id="homeTotalCount">88 题</div>
+          <div class="stat-label">完整模拟题库总题量</div>
         </div>
         <div class="stat-box">
-          <div class="stat-num">27 题</div>
-          <div class="stat-label">计算机算法 + 编程 + SQL</div>
+          <div class="stat-num" id="homeTechCount">38 题</div>
+          <div class="stat-label">计算机/Java + 编程 + SQL</div>
         </div>
         <div class="stat-box">
-          <div class="stat-num">120 分钟</div>
-          <div class="stat-label">仿真考场倒计时与防切屏</div>
+          <div class="stat-num" id="homeEssayCount">8 题</div>
+          <div class="stat-label">技术简答 / 高可用与项目大题</div>
         </div>
         <div class="stat-box">
           <div class="stat-num" id="homeProgressPct">0%</div>
@@ -114,7 +115,7 @@
       <aside class="answer-sheet" id="answerSheet">
         <div class="sheet-header">
           <h3>答题卡导航</h3>
-          <span class="sheet-progress" id="sheetProgress">0 / 61</span>
+          <span class="sheet-progress" id="sheetProgress">0 / 88</span>
         </div>
         <div class="sheet-legend">
           <span><i class="dot dot-done"></i>已答/AC</span>

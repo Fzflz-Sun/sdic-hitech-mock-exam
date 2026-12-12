@@ -267,6 +267,19 @@
     const pct = Math.round((answeredTotal / ALL_ITEMS.length) * 100);
     $("homeProgressPct").textContent = `${pct}%`;
 
+    const totalEl = $("homeTotalCount");
+    if (totalEl) totalEl.textContent = `${ALL_ITEMS.length} 题`;
+    const techEl = $("homeTechCount");
+    if (techEl) {
+      const techCnt = ALL_ITEMS.filter((x) => x.module === "cs" || x.module === "coding").length;
+      techEl.textContent = `${techCnt} 题`;
+    }
+    const essayEl = $("homeEssayCount");
+    if (essayEl) {
+      const essayCnt = ALL_ITEMS.filter((x) => x.module === "essay").length;
+      essayEl.textContent = `${essayCnt} 题`;
+    }
+
     const wrongIds = Object.keys(state.wrongBook).filter((k) => state.wrongBook[k]);
     $("homeWrongCount").textContent = String(wrongIds.length);
 
@@ -1274,7 +1287,7 @@ def __sdic_run_one(user_code, tc_input):
         <div class="q-header">
           <div class="q-badges">
             <span class="q-num">第 ${eq.globalIndex} / ${ALL_ITEMS.length} 题</span>
-            <span class="tag tag-navy">案例分析 / 申论写作</span>
+            <span class="tag tag-navy">${escapeHtml(eq.subType || "案例分析 / 申论写作")}</span>
             <span class="tag tag-blue">满分 ${eq.score} 分 · 建议 ${eq.recommendedWords} 字</span>
           </div>
           <button class="q-flag-btn ${isFlagged ? "flagged" : ""}" id="btnFlagQ">
@@ -1723,6 +1736,18 @@ def __sdic_run_one(user_code, tc_input):
       startTimer();
       showToast("🚀 全真模考已开始：120 分钟倒计时与仿国考云防切屏监测已启动", 3500);
     });
+
+    const essayBtn = $("btnStartEssay");
+    if (essayBtn) {
+      essayBtn.addEventListener("click", () => {
+        state.mode = "practice";
+        state.sheetFilter = "all";
+        state.currentId = "essay-03";
+        saveState();
+        showView("exam");
+        showToast("🏛️ 已进入技术简答、高可用架构与 IT 项目管理大题专区", 2500);
+      });
+    }
 
     $("btnStartAlgo").addEventListener("click", () => {
       state.mode = "practice";

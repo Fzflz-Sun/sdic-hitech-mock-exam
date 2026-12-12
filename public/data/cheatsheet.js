@@ -158,5 +158,49 @@ public class Main {
         <label><input type="checkbox" /> <strong>120 分钟时间分配策略</strong>：客观题（行测+计算机+数字化+国投常识）控制在 55–65 分钟内速战速决，卡壳超 90 秒立刻“标记”跳过；留足 35–40 分钟攻克编程/SQL 题（先写暴力拿部分分，再优化拿满 AC）；最后 15–20 分钟完成主观论述并复查标记题。</label>
       </div>
     `
+  },
+  {
+    id: "arch-pm-cheatsheet",
+    title: "五、Spring 原理、高可用架构与 IT 项目管理速查",
+    html: `
+      <div class="cs-grid">
+        <div class="cs-card">
+          <h4>Spring AOP &amp; IoC 必背要点</h4>
+          <ul>
+            <li><strong>AOP 本质</strong>：将日志、事务（<code>@Transactional</code>）、鉴权、耗时监控等<strong>横切关注点</strong>与业务解耦。</li>
+            <li><strong>Spring AOP 原理</strong>：基于<strong>运行时动态代理</strong>（<code>BeanPostProcessor</code> 自动代理）：有接口用 <strong>JDK 动态代理</strong>（<code>Proxy/InvocationHandler</code>），无接口用 <strong>CGLIB</strong>（ASM 生成子类，不代理 <code>final/private</code>）。</li>
+            <li><strong>避坑点</strong>：同类内部 <code>this.method()</code> 自调用会绕过代理导致切面失效；Spring Bean 默认 <code>singleton</code> 须保持无状态；<strong>三级缓存</strong>解决非构造器单例循环依赖。</li>
+          </ul>
+        </div>
+        <div class="cs-card">
+          <h4>高可用（HA）与容灾四层答题框架</h4>
+          <ul>
+            <li><strong>网络层</strong>：双运营商 BGP、核心交换机/防火墙/SLB 双机热备与堆叠、安全域 VLAN 隔离、WAF/抗 DDoS。</li>
+            <li><strong>设备层</strong>：双电源/双网卡绑定、RAID10/分布式多副本、信创合规冗余机型、双路市电+UPS。</li>
+            <li><strong>容错切换层</strong>：Nginx/LVS+Keepalived（VRRP VIP 漂移）、无状态集群/K8s 自愈、DB 半同步主从/MHA、熔断限流降级。</li>
+            <li><strong>备份容灾层</strong>：明确 <strong>RPO（丢数）与 RTO（停机时长）</strong>、<strong>3-2-1 备份原则</strong>、全量+增量+Binlog、同城双活+异地灾备+定期恢复演练；SLA 四个 9 ≈ 全年停机 ≤ <strong>52.56 分钟</strong>。</li>
+          </ul>
+        </div>
+        <div class="cs-card">
+          <h4>高并发缓存 &amp; 分布式事务速记</h4>
+          <ul>
+            <li><strong>缓存穿透</strong>（查不存在）：布隆过滤器 + 缓存空值短 TTL。</li>
+            <li><strong>缓存击穿</strong>（单热点过期）：互斥锁（SETNX）重建 / 逻辑过期异步刷新。</li>
+            <li><strong>缓存雪崩</strong>（大片过期/宕机）：随机 TTL + Redis Cluster/哨兵 + 多级缓存 + 限流降级。</li>
+            <li><strong>双写一致</strong>：先更新 DB 再删缓存 + Canal 监听 Binlog 异步补偿重试。</li>
+            <li><strong>分布式事务</strong>：强一致选 2PC/Seata AT；高并发核心资金选 TCC；跨系统异步选 MQ 事务消息/本地消息表。</li>
+          </ul>
+        </div>
+        <div class="cs-card">
+          <h4>IT 项目实施管理四步得分模板</h4>
+          <ul>
+            <li><strong>需求确认</strong>：MoSCoW 划分保核心 MVP、三方签字冻结 SRS 基线、变更走 <strong>CCB 审批</strong>防范围蔓延。</li>
+            <li><strong>进度与风险</strong>：WBS + 关键路径法（CPM）；时间紧对关键路径合理用<strong>赶工（加资源增成本）</strong>与<strong>快速跟进（串改并防返工）</strong>；建立风险登记册与日站会预警。</li>
+            <li><strong>测试验收</strong>：功能/集成 + <strong>高并发压测 + 等保安全 + 故障切换与恢复实战演练</strong> + UAT 签字。</li>
+            <li><strong>上线保障</strong>：精确到分钟割接 Checklist、<strong>蓝绿部署/灰度发布</strong>、设定<strong>回退触发红线与一键回滚</strong>、7×24 护航监控告警。</li>
+          </ul>
+        </div>
+      </div>
+    `
   }
 ];

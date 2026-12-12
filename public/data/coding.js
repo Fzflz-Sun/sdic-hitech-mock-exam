@@ -1,4 +1,4 @@
-// ACM 模式算法编程题库 (5题) + SQL 实战题库 (2题)
+// ACM 模式算法编程题库 (6题) + SQL 实战题库 (2题)
 // 面向国考云在线编程 IDE 实战：完整标准输入输出（stdin/stdout）与真实 SQLite 判题
 
 window.CODING_PROBLEMS = [
@@ -317,6 +317,74 @@ window.CODING_PROBLEMS = [
     },
     analysis:
       "核心思路：维护区间 [left, right] 的窗口和 cur。每次右移 right 加入 a[right]，若 cur > K 则不断右移 left 直到 cur ≤ K，并用 right - left + 1 更新答案。\n时间复杂度：O(N)（左右指针各最多移动 N 次）；空间复杂度：O(1)（不含输入数组）。"
+  },
+  {
+    id: "code-06",
+    module: "coding",
+    kind: "acm",
+    title: "6. 系统配置文件括号匹配与最大嵌套深度校验（栈）",
+    difficulty: "简单-中等",
+    score: 10,
+    tags: ["栈", "字符串模拟", "括号匹配", "上线前校验"],
+    timeLimit: "2500ms",
+    description:
+      "某核心业务系统上线发布前，CI/CD 流水线需要对配置表达式字符串进行语法预检。表达式中可能包含圆括号 ()、方括号 []、花括号 {} 以及其他普通字符（字母、数字、运算符等，忽略非括号字符）。\n\n请你使用栈（Stack）校验该字符串中的所有括号是否完全正确配对闭合：\n- 如果所有括号合法闭合，输出括号嵌套的最大深度（若字符串中不含任何括号，深度为 0）；\n- 如果存在左/右括号类型不匹配、多余右括号或结束时仍有未闭合左括号，输出 -1。",
+    inputSpec:
+      "输入一行非空字符串 S（1 ≤ |S| ≤ 100000），可能包含括号与普通可见字符（不含换行）。",
+    outputSpec:
+      "输出一行一个整数：合法时输出最大嵌套深度，非法时输出 -1。",
+    sampleInput: "a+(b*[c-{d/e}])+f()",
+    sampleOutput: "3",
+    hint: "遇到左括号 ( [ { 入栈并更新 maxDepth = max(maxDepth, stack.size())；遇到右括号 ) ] } 时检查栈是否非空且栈顶匹配；扫描完毕后务必检查栈是否为空（防遗漏未闭合左括号）。",
+    testCases: [
+      {
+        input: "a+(b*[c-{d/e}])+f()\n",
+        expected: "3",
+        hidden: false
+      },
+      {
+        input: "({[)]}\n",
+        expected: "-1",
+        hidden: false
+      },
+      {
+        input: "hello_world_2027\n",
+        expected: "0",
+        hidden: true
+      },
+      {
+        input: "((([\n",
+        expected: "-1",
+        hidden: true
+      },
+      {
+        input: "]()\n",
+        expected: "-1",
+        hidden: true
+      }
+    ],
+    starterCode: {
+      python:
+        "import sys\n\ndef solve():\n    s = sys.stdin.readline().rstrip('\\r\\n')\n    # 请使用栈校验括号合法性并统计最大嵌套深度\n    \n\nif __name__ == '__main__':\n    solve()\n",
+      cpp:
+        "#include <iostream>\n#include <string>\n#include <stack>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    string s;\n    if (!getline(cin, s)) return 0;\n    // 请使用栈校验括号合法性并统计最大嵌套深度\n    \n    return 0;\n}\n",
+      java:
+        "import java.io.*;\nimport java.util.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        String s = br.readLine();\n        if (s == null) return;\n        // 请使用栈（ArrayDeque）校验括号合法性并统计最大嵌套深度\n        \n    }\n}\n",
+      javascript:
+        "const fs = require('fs');\n\nfunction solve(rawInput) {\n  const s = rawInput.replace(/\\r?\\n$/, '');\n  // 请使用栈校验括号合法性并统计最大嵌套深度\n  \n}\n\nsolve(fs.readFileSync(0, 'utf8'));\n"
+    },
+    solutions: {
+      python:
+        "import sys\n\ndef solve():\n    s = sys.stdin.readline().rstrip('\\r\\n')\n    pairs = {')': '(', ']': '[', '}': '{'}\n    stack = []\n    max_depth = 0\n    for ch in s:\n        if ch in '([{':\n            stack.append(ch)\n            if len(stack) > max_depth:\n                max_depth = len(stack)\n        elif ch in pairs:\n            if not stack or stack[-1] != pairs[ch]:\n                print(-1)\n                return\n            stack.pop()\n    print(max_depth if not stack else -1)\n\nif __name__ == '__main__':\n    solve()\n",
+      cpp:
+        "#include <iostream>\n#include <string>\n#include <stack>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    string s;\n    if (!getline(cin, s)) return 0;\n    stack<char> st;\n    int maxDepth = 0;\n    for (char c : s) {\n        if (c == '(' || c == '[' || c == '{') {\n            st.push(c);\n            maxDepth = max(maxDepth, (int)st.size());\n        } else if (c == ')' || c == ']' || c == '}') {\n            if (st.empty()) { cout << -1 << '\\n'; return 0; }\n            char t = st.top();\n            if ((c == ')' && t != '(') || (c == ']' && t != '[') || (c == '}' && t != '{')) {\n                cout << -1 << '\\n';\n                return 0;\n            }\n            st.pop();\n        }\n    }\n    cout << (st.empty() ? maxDepth : -1) << '\\n';\n    return 0;\n}\n",
+      java:
+        "import java.io.*;\nimport java.util.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        String s = br.readLine();\n        if (s == null) return;\n        Deque<Character> stack = new ArrayDeque<>();\n        int maxDepth = 0;\n        for (int i = 0; i < s.length(); i++) {\n            char c = s.charAt(i);\n            if (c == '(' || c == '[' || c == '{') {\n                stack.push(c);\n                if (stack.size() > maxDepth) maxDepth = stack.size();\n            } else if (c == ')' || c == ']' || c == '}') {\n                if (stack.isEmpty()) {\n                    System.out.println(-1);\n                    return;\n                }\n                char top = stack.peek();\n                if ((c == ')' && top != '(') || (c == ']' && top != '[') || (c == '}' && top != '{')) {\n                    System.out.println(-1);\n                    return;\n                }\n                stack.pop();\n            }\n        }\n        System.out.println(stack.isEmpty() ? maxDepth : -1);\n    }\n}\n",
+      javascript:
+        "const fs = require('fs');\n\nfunction solve(rawInput) {\n  const s = rawInput.replace(/\\r?\\n$/, '');\n  const pairs = { ')': '(', ']': '[', '}': '{' };\n  const stack = [];\n  let maxDepth = 0;\n  for (const ch of s) {\n    if (ch === '(' || ch === '[' || ch === '{') {\n      stack.push(ch);\n      if (stack.length > maxDepth) maxDepth = stack.length;\n    } else if (pairs[ch]) {\n      if (stack.length === 0 || stack[stack.length - 1] !== pairs[ch]) {\n        console.log(-1);\n        return;\n      }\n      stack.pop();\n    }\n  }\n  console.log(stack.length === 0 ? maxDepth : -1);\n}\n\nsolve(fs.readFileSync(0, 'utf8'));\n"
+    },
+    analysis:
+      "核心思路：利用栈“先入后出（LIFO）”特性，左括号入栈并记录历史最大栈深度，右括号与栈顶比对弹栈；最后判空确保无残留左括号。\n时间复杂度：O(|S|)；空间复杂度：O(|S|)。Java 推荐使用 ArrayDeque 替代遗留的 Stack 类。"
   },
 
   // ==================== SQL 实时执行判题 (2题) ====================
